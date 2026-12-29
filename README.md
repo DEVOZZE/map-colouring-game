@@ -32,3 +32,26 @@ width height regions
 ```
 
 Regions are numbered from 0 and colours are 0 to 3. See `maps/small.txt`.
+
+The loader rejects a map if a region has no cells or is split into separate pieces.
+
+## Build and test
+
+Run these from the project folder.
+
+Map tests:
+
+```
+g++ -std=c++17 -Wall -Wextra src/map.cpp tests/test_map.cpp -o test_map.exe
+.\test_map.exe
+```
+
+Benchmark, once `backtracking.cpp` and `branch_bound.cpp` are added:
+
+```
+g++ -std=c++17 -O2 -Wall -Wextra src/map.cpp src/backtracking.cpp src/branch_bound.cpp src/benchmark.cpp -o benchmark.exe
+.\benchmark.exe
+```
+
+Until then, use `tests/solver_stubs.cpp` in place of those two files. The stubs
+solve nothing, so every row says `NOT SOLVED`.
